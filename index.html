@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Jogo de Adivinhação</title>
+    <!-- Adicionando a biblioteca de confetes -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="image-box">
+            <!-- Usando fallback de erro caso falhe o carregamento da imagem -->
+            <img 
+                id="status-image"
+                src="img/img02.png"
+                alt="Robô do Jogo"
+                onerror="this.src='img/img02.png';">
+            
+        </div>
+
+        <!-- Lado Direito: Interação -->
+        <div class="content-box">
+            <h1>Adivinhe o Número</h1>
+            <p class="descricao">Estou pensando em um número de <strong>1 a 10</strong>. Você tem <strong>3 chances</strong> para acertar!</p>
+            
+            <div class="input-wrapper">
+                <input type="number" id="guess-input" min="1" max="10" placeholder="?">
+            </div>
+
+            <div class="buttons-row">
+                <button id="btn-chutar" class="btn btn-chutar">Chutar</button>
+                <button id="btn-novo" class="btn btn-novo">Novo Jogo</button>
+            </div>
+
+            <div id="message-box" class="message-box">
+                O jogo começou! Dê o seu primeiro chute.
+            </div>
+        </div>
+    </div>
+</body>
+<script src="script.js"></script>
+</html>

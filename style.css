@@ -1,0 +1,218 @@
+/* =========================================
+            Reset e Estilos Base
+========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            padding: 20px;
+        }
+
+        /* =========================================
+            Container Principal (Layout Dividido)
+        ========================================= */
+        .container {
+            background-color: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Lado Esquerdo: Área da Imagem */
+        .image-box {
+            flex: 1;
+            background: #e0c3fc;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .image-box img {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+        }
+
+        /* Lado Direito: Área do Jogo (Conteúdo) */
+        .content-box {
+            flex: 1.2;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* =========================================
+            Textos e Inputs
+        ========================================= */
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        p.descricao {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .input-wrapper {
+            margin-bottom: 25px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 18px;
+            font-size: 28px;
+            text-align: center;
+            border: 2px solid #dfe6e9;
+            border-radius: 16px;
+            outline: none;
+            color: #2d3436;
+            font-weight: bold;
+            background-color: #f8f9fa;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #74b9ff;
+            background-color: #fff;
+        }
+
+        /* =========================================
+            Botões
+        ========================================= */
+        .buttons-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            border: none;
+            padding: 16px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            color: #fff;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-chutar {
+            background-color: #0984e3;
+            box-shadow: 0 6px 0 #0652dd;
+        }
+        .btn-chutar:hover:not(:disabled) { background-color: #74b9ff; }
+        .btn-chutar:active:not(:disabled) { box-shadow: 0 2px 0 #0652dd; transform: translateY(4px); }
+
+        .btn-novo {
+            background-color: #00b894;
+            box-shadow: 0 6px 0 #00b894; /* Sombra menor para igualar design */
+            box-shadow: 0 6px 0 #009432;
+        }
+        .btn-novo:hover { background-color: #55efc4; }
+        .btn-novo:active { box-shadow: 0 2px 0 #009432; transform: translateY(4px); }
+
+        /* =========================================
+            Área de Mensagens
+        ========================================= */
+        .message-box {
+            min-height: 60px;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            background-color: #f1f2f6;
+            color: #57606f;
+            border-left: 5px solid #a4b0be;
+            transition: all 0.3s ease;
+        }
+
+        /* =========================================
+            Animações de Imagem (CSS Puro)
+        ========================================= */
+        
+        /* Animação para quando erra o número */
+        @keyframes treme {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-15px) rotate(-5deg); }
+            40% { transform: translateX(15px) rotate(5deg); }
+            60% { transform: translateX(-10px) rotate(-3deg); }
+            80% { transform: translateX(10px) rotate(3deg); }
+        }
+        .animacao-erro {
+            animation: treme 0.5s ease-in-out;
+        }
+
+        /* Animação para quando acerta (Vitória Animada) */
+        @keyframes puloFeliz {
+            0% { transform: scale(1) translateY(0); }
+            20% { transform: scale(1.1) translateY(-30px); }
+            40% { transform: scale(1.05) translateY(0); }
+            60% { transform: scale(1.15) translateY(-15px); }
+            80% { transform: scale(1.05) translateY(0); }
+            100% { transform: scale(1.1) rotate(10deg); }
+        }
+        .animacao-vitoria {
+            animation: puloFeliz 1s ease-in-out forwards;
+        }
+
+        /* =========================================
+            Responsividade (Telas Menores)
+        ========================================= */
+        @media (max-width: 650px) {
+            .container {
+                flex-direction: column;
+            }
+            .image-box {
+                padding: 20px;
+            }
+            .image-box img {
+                max-width: 150px;
+            }
+            .content-box {
+                padding: 30px 20px;
+            }
+            .buttons-row {
+                flex-direction: column;
+            }
+        }
